@@ -1,0 +1,34 @@
+name: Report a script
+description: A shared script is harmful, broken, copied without permission, or yours and you want it removed.
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports from three different people hide a script automatically. **Your own script?** One report from
+        you removes it at once. Reports are public: don't put personal details here.
+  - type: input
+    id: script-id
+    attributes:
+      label: Script ID
+      description: Shown on Ukiyo's Community page; its Report button fills this in.
+      placeholder: elden_ring_by_someone
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Harmful or hidden code
+        - Doesn't work
+        - Copied without permission
+        - It's mine and I want it removed
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's wrong, and on which lines if you know.

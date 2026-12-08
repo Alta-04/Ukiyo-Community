@@ -1,0 +1,24 @@
+# Checks every pull request: each script reads as a Ukiyo game, passes ukiyo_core.py --check on made-up moves,
+# and index.json matches the scripts. Things worth a reviewer's look (files, the internet, programs, unusual
+# imports) show up as warnings on the changed lines. It runs with GitHub's read-only pull_request token and no
+# secrets, because --play runs the submitted scripts. Never switch this to pull_request_target.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python tools/build_index.py --check --play

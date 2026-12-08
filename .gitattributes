@@ -1,0 +1,2 @@
+# Scripts are checked byte for byte against index.json: never change their line endings.
+* -text

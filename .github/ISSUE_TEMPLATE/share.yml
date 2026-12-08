@@ -1,0 +1,37 @@
+name: Share a game script
+description: Put your Ukiyo game script on the community list. It's added automatically, in a few minutes, and nobody checks it.
+title: "Share: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your script goes on the list that Ukiyo's Community page shows, under your GitHub name, for anyone to
+        download. A robot adds it in a few minutes after a quick automatic test; **no person reviews it**.
+        Ukiyo's **Share** button (a game card's *More* menu) copied your script: paste it into the box below.
+  - type: input
+    id: file-name
+    attributes:
+      label: File name
+      description: Lowercase letters, digits and _, like `elden_ring`. Sharing again with the same name replaces your earlier version.
+      placeholder: elden_ring
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: The script
+      description: The whole .py file (up to about 60 KB). Paste it with Ctrl+V.
+      render: python
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you share
+      options:
+        - label: It's my own work, or I have the right to share it.
+          required: true
+        - label: It has no harmful or hidden code, and it does only what its description says.
+          required: true
+        - label: Anyone may use, share and change it under the MIT licence (unless the script names another licence), and it will be public with my GitHub name.
+          required: true

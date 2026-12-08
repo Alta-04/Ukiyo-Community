@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "updated": "2026-12-08",
+ "scripts": [
+  {
+   "id": "ukiyo_runner_by_alta_04",
+   "name": "Ukiyo Runner",
+   "game": "Ukiyo Runner",
+   "author": "Alta-04",
+   "about": "Ukiyo 3D Runner (Godot).  Body moves are sent to the game as network messages (UDP, 127.0.0.1:5005).",
+   "version": "1",
+   "output": "network",
+   "requires": 1,
+   "needs_gestures": [],
+   "file": "scripts/Alta-04/ukiyo_runner.py",
+   "sha256": "a8b07eab58b9c88220488aa5406beec8a9fcef46decc3bfea6c8e9ae43c18fde",
+   "updated": "2026-12-08"
+  }
+ ]
+}

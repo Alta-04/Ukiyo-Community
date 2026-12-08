@@ -1,0 +1,94 @@
+# Ukiyo community scripts
+
+Game scripts for [Project Ukiyo](https://github.com/Alta-04/project-ukiyo), the webcam full-body game controller,
+shared by players. The Ukiyo app's **Community** page lists every script here and installs one in a click.
+
+> **Read this first. Nobody checks these scripts.** Players upload them and a robot adds them automatically.
+> Scripts are programs made by other people and can contain malicious code. Review them yourself or with an AI
+> before you install one (Ukiyo shows the code and points out anything worth a look). Use at your own risk.
+> Online games with anti-cheat may flag virtual input. Everything here is provided as is, with no warranty.
+
+## How this list works
+
+There's no one reviewing or approving anything: the list runs itself.
+
+- **Sharing**: a player opens the *Share a game script* form (Ukiyo fills it in for you, see below). A robot
+  tries the script on made-up moves, files it under the player's GitHub name in `scripts/<github name>/`, and
+  adds it to `index.json`. It's on the Community page a few minutes later.
+- **Reporting**: anyone can report a script with the *Report a script* form (the **Report** button on its
+  Community card). Reports from **three different people hide it**: it leaves the list and moves to `hidden/`.
+- **Removing your own**: report your own script; your report removes it at once.
+- **Repeat problems**: a player with two hidden scripts can't share any more.
+
+The robot is `tools/robot.py`, run by the workflows in `.github/workflows/`.
+
+## Share a script
+
+**From Ukiyo (easiest):** on the game's card, **More**, **Share with the community**, **Copy and open GitHub**.
+In the form that opens, click in **The script**, press **Ctrl+V**, tick the boxes and press **Create**. You need a
+free GitHub account. The robot answers on that page when your script is on the list, or says what to fix.
+
+**Without Ukiyo:** open a new issue here, choose *Share a game script*, paste your `.py` file and give it a file
+name.
+
+**Update it:** share it again with the same file name (or edit your issue). **Remove it:** report it yourself.
+
+Before you share:
+1. Make it work: play it in Ukiyo, and run `ukiyo_core.py --check your_game.py`.
+2. The docstring's first line is the card's description. List every control and how to calibrate and quit:
+
+   ```python
+   """Elden Ring on a virtual Xbox controller: swing to attack, raise both arms to block.
+
+   ...every control: the body move -> what it does...
+   """
+   __version__ = "1"          # raise it whenever you change the script
+   ```
+
+3. The robot refuses a script that isn't a Ukiyo game (it must use `ukiyo_core`), that Python can't read, that
+   fails the made-up-moves test, or that is over 60 KB.
+
+### Please share only
+
+- One self-contained script per game, built on `ukiyo_core` (the rules in the AI kit's `PROMPT.md`).
+- Only `ukiyo_core` and plain Python modules (`sys`, `pathlib`, `math`, `time`, `random`, `collections`...).
+- **No** files, network (other than `output="network"` to the player's own game), programs, `eval`/`exec`, or
+  hidden code. Ukiyo shows players every one of these before they install a script, and such scripts get reported.
+- Recorded gestures declared with `game.needs_gestures(...)` so players are asked to record them.
+
+## Licence of the scripts
+
+Each script belongs to its author. Project Ukiyo's licence lets game scripts be under any licence (permission A in
+Project Ukiyo's `NOTICE.md`), so authors choose:
+- If a script says nothing, by sharing it here its author lets everyone **use, copy, change and share it, for
+  free or not**, under the terms of the MIT licence, with the author (the GitHub account that shared it) as the
+  copyright holder.
+- An author who wants other terms writes them in the script, in a comment at the top (for example
+  `# License: CC BY 4.0`). Only licences that let players use and share the script are allowed.
+
+By sharing you confirm (the form's tick boxes) that the script is your own work or you have the right to share
+it, that it has no harmful or hidden code, and that it becomes public with your GitHub name.
+
+**Something here is yours and was shared without permission?** Report it (reason: *Copied without permission*),
+or email rogerworksofficial@gmail.com. GitHub's own copyright process also applies to this repository.
+
+The files of this repository itself (README, `index.json`, `tools/`, the workflows and forms) are under the MIT
+licence, Copyright (c) 2026 Roger E. `tools/ukiyo_core.py` is part of Project Ukiyo, under its own licence.
+
+## For whoever keeps the list
+
+- `index.json` is what the app reads (schema 1). `tools/build_index.py` writes it from `scripts/`; every entry
+  carries the script's sha256, and the app refuses a download that doesn't match. Never edit it by hand.
+- The robot needs `tools/ukiyo_core.py`: copy it from a Ukiyo release and update it with each core release.
+- The repository owner's own report hides a script at once. Block a GitHub name by adding it to
+  `tools/blocked.txt` (one per line).
+- Safety, keep it this way: the job that runs a shared script (`check`) has read-only access and no token; the
+  job that writes (`publish`) never runs it; issue text is never pasted into a command. Pull requests are
+  checked with a read-only token too (`check.yml`); never switch that to `pull_request_target`.
+- `.gitattributes` keeps every file byte for byte (the checksums depend on it).
+
+## Not affiliated
+
+Game names belong to their respective owners. Neither this list nor Project Ukiyo is affiliated with, sponsored or
+endorsed by any game maker. Using scripts in online games may break those games' rules: that's each player's
+responsibility. This list holds scripts only: no game artwork, ever.

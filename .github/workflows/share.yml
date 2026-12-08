@@ -1,0 +1,89 @@
+# Adds a shared game script to the list, from a "Share a game script" issue (.github/ISSUE_TEMPLATE/share.yml,
+# which Ukiyo's Share button opens). Nobody reviews it: see tools/robot.py.
+#
+# Safety, please keep it this way:
+# - "check" runs the shared script (on made-up moves, no camera) with read-only access and no saved token.
+# - "publish" can write to the repository but never runs the script: the robot reads it again from GitHub's own
+#   event file and only copies it. Issue text is never pasted into a command (no ${{ github.event.issue... }}
+#   inside "run:"), so it can't inject commands.
+name: share
+on:
+  issues:
+    types: [opened, edited]
+permissions: {}
+jobs:
+  check:
+    if: contains(github.event.issue.body, '### The script')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Read the script from the issue
+        run: python tools/robot.py take "$GITHUB_EVENT_PATH" upload
+      - name: Try it on made-up moves
+        run: timeout 120 python tools/ukiyo_core.py --check upload/script.py
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: community-list
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Add it to the list
+        run: python tools/robot.py share "$GITHUB_EVENT_PATH"
+      - name: Save the list
+        run: |
+          if [ -f commit.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts index.json
+            git commit -q -F commit.txt
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: Answer the issue
+        if: always()
+        run: |
+          [ -f reply.md ] || echo "Something went wrong on the robot's side: $RUN" > reply.md
+          gh issue comment "$NUMBER" --body-file reply.md
+          gh issue close "$NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  failed:
+    needs: check
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - run: |
+          echo "Sorry, your script isn't on the list: it didn't pass the automatic test. The reason is at the end of the log: $RUN" > reply.md
+          echo "" >> reply.md
+          echo "Fix it and edit this issue (the robot tries again), or open a new one." >> reply.md
+          gh issue comment "$NUMBER" --body-file reply.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

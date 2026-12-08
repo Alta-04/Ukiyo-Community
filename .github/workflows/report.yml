@@ -1,0 +1,47 @@
+# Counts a "Report a script" issue (.github/ISSUE_TEMPLATE/report.yml) and hides the script when it's time:
+# three reports from different people, or one from the script's author or this repository's owner.
+# See tools/robot.py. It never runs a script, and issue text is only read from GitHub's event file.
+name: report
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  report:
+    if: contains(github.event.issue.body, '### Script ID')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: community-list
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Count the report
+        run: python tools/robot.py report "$GITHUB_EVENT_PATH"
+      - name: Save the list
+        run: |
+          if [ -f commit.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A scripts hidden index.json reports.json
+            git commit -q -F commit.txt
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: Answer the issue
+        if: always()
+        run: |
+          [ -f reply.md ] || echo "Something went wrong on the robot's side: $RUN" > reply.md
+          gh issue comment "$NUMBER" --body-file reply.md
+          gh issue close "$NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
