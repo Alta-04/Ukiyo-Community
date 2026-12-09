@@ -11,9 +11,18 @@ shared by players. The Ukiyo app's **Community** page lists every script here an
 ## Why Ukiyo
 
 [Project Ukiyo](https://github.com/Alta-04/project-ukiyo) turns your whole body and your hands into game input
-using just a webcam: a **virtual Xbox controller** (analogue sticks and triggers, so controller-only games work),
-or keyboard and mouse. Every game is one short script, so this list can grow to any game players write one for,
-with an AI's help if they like.
+using just a webcam. Download it free from its
+[Releases page](https://github.com/Alta-04/project-ukiyo/releases).
+
+- **A virtual Xbox controller, not just keys.** Analogue sticks and triggers follow how far you lean or turn, so
+  movement and camera feel smooth and natural, and controller-only games work. Keyboard and mouse too.
+- **Body and hands together**, including hand poses you record yourself.
+- **One short script per game**, so this list can grow to any game players write one for, with an AI's help if
+  they like (Ukiyo's AI kit).
+- **Built into the app.** Ukiyo's **Community** page shows this list: install a script in one click, get updates,
+  share your own from its game card, and report one that's wrong. Every download is checked against this list's
+  checksum before it's saved.
+- **Credit to authors.** Each script is listed under the GitHub name that shared it.
 
 ## How this list works
 
@@ -122,6 +131,6 @@ licence ([LICENSE](LICENSE)), Copyright (c) 2026 Roger E. `tools/ukiyo_core.py` 
 
 ## Not affiliated
 
-Game names belong to their respective owners. Neither this list nor Project Ukiyo is affiliated with, sponsored or
-endorsed by any game maker. Using scripts in online games may break those games' rules: that's each player's
+Game names, "Xbox" and other names belong to their respective owners. Neither this list nor Project Ukiyo is affiliated with, sponsored or
+endorsed by any game maker or by Microsoft. Using scripts in online games may break those games' rules: that's each player's
 responsibility. This list holds scripts only: no game artwork, ever.
