@@ -10,7 +10,9 @@ shared by players. The Ukiyo app's **Community** page lists every script here an
 
 ## How this list works
 
-There's no one reviewing or approving anything: the list runs itself.
+There's no one reviewing or approving anything: the list runs itself. The maintainer only looks in occasionally
+(sometimes months apart), so for anything wrong with a script, use **Report**: three reports hide it without
+anyone's help.
 
 - **Sharing**: a player opens the *Share a game script* form (Ukiyo fills it in for you, see below). A robot
   tries the script on made-up moves, files it under the player's GitHub name in `scripts/<github name>/`, and
