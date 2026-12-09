@@ -1,7 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "scripts": [
+  {
+   "id": "forza6_by_alta_04",
+   "name": "Forza Motorsport 6 - Body Racing",
+   "game": "Forza Motorsport 6 - Body Racing",
+   "author": "Alta-04",
+   "about": "Drive Forza Motorsport 6 using your body as a virtual racing wheel.",
+   "version": "1",
+   "output": "controller",
+   "requires": 1,
+   "needs_gestures": [],
+   "file": "scripts/Alta-04/forza6.py",
+   "sha256": "59de32e13f09df627a2f55abf56c4f7ab23c1b8433a43764846c22eb01e58773",
+   "updated": "2026-12-09"
+  },
   {
    "id": "ukiyo_runner_by_alta_04",
    "name": "Ukiyo Runner",
