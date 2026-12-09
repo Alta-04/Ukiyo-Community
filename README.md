@@ -70,7 +70,8 @@ By sharing you confirm (the form's tick boxes) that the script is your own work 
 it, that it has no harmful or hidden code, and that it becomes public with your GitHub name.
 
 **Something here is yours and was shared without permission?** Report it (reason: *Copied without permission*),
-or email rogerworksofficial@gmail.com. GitHub's own copyright process also applies to this repository.
+or use the contact address in Project Ukiyo's
+[SECURITY.md](https://github.com/Alta-04/Project-Ukiyo/blob/main/SECURITY.md). GitHub's own copyright process also applies to this repository.
 
 The files of this repository itself (README, `index.json`, `tools/`, the workflows and forms) are under the MIT
 licence, Copyright (c) 2026 Roger E. `tools/ukiyo_core.py` is part of Project Ukiyo, under its own licence.
