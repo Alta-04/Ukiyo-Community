@@ -8,6 +8,13 @@ shared by players. The Ukiyo app's **Community** page lists every script here an
 > before you install one (Ukiyo shows the code and points out anything worth a look). Use at your own risk.
 > Online games with anti-cheat may flag virtual input. Everything here is provided as is, with no warranty.
 
+## Why Ukiyo
+
+[Project Ukiyo](https://github.com/Alta-04/project-ukiyo) turns your whole body and your hands into game input
+using just a webcam: a **virtual Xbox controller** (analogue sticks and triggers, so controller-only games work),
+or keyboard and mouse. Every game is one short script, so this list can grow to any game players write one for,
+with an AI's help if they like.
+
 ## How this list works
 
 There's no one reviewing or approving anything: the list runs itself. The maintainer only looks in occasionally
