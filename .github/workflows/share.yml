@@ -50,21 +50,31 @@ jobs:
       - name: Add it to the list
         run: python tools/robot.py share "$GITHUB_EVENT_PATH"
       - name: Save the list
+        id: save
         run: |
           if [ -f commit.txt ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add scripts index.json
+            git add -A -- scripts index.json $(ls -d hidden reports.json 2>/dev/null)
             git commit -q -F commit.txt
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            pushed=no
+            for i in 1 2 3; do
+              if git pull -q --rebase && git push -q; then pushed=yes; break; fi
+              sleep 5
+            done
+            [ "$pushed" = yes ]
           fi
       - name: Answer the issue
         if: always()
         run: |
+          if [ "$SAVED" != success ]; then
+            echo "Something went wrong on the robot's side, so the list didn't change: $RUN" > reply.md
+          fi
           [ -f reply.md ] || echo "Something went wrong on the robot's side: $RUN" > reply.md
           gh issue comment "$NUMBER" --body-file reply.md
-          gh issue close "$NUMBER"
+          if [ "$SAVED" = success ]; then gh issue close "$NUMBER"; fi
         env:
+          SAVED: ${{ steps.save.outcome }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
