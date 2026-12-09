@@ -58,6 +58,29 @@ Before you share:
   hidden code. Ukiyo shows players every one of these before they install a script, and such scripts get reported.
 - Recorded gestures declared with `game.needs_gestures(...)` so players are asked to record them.
 
+## Terms of use
+
+By sharing, installing or using a script from this list, you accept these terms:
+
+- **No checking, no endorsement.** A script being on the list only means the robot's automatic test passed. Nobody
+  has reviewed it, and nobody (including Roger E, who set up this list) recommends, checks or vouches for it.
+- **Your own risk, no liability.** Scripts are provided as is, without any warranty. To the extent the law allows,
+  neither Roger E nor anyone else involved in Project Ukiyo or this list is liable for any harm, loss or damage
+  from a script or from using this list (to your PC, your data, your game accounts or anything else).
+- **Authors are responsible for their scripts**: that they have the right to share them, and that they are
+  honest and harmless.
+- **Anything can be removed.** The maintainer may hide or delete any script, issue or comment and block any
+  account, at any time, without notice or giving a reason. The list may change or stop at any time.
+- **It's looked after occasionally** (sometimes months apart): don't expect replies. Use **Report**.
+- **Public.** Shared scripts, the GitHub name that shared them, and reports (with the reporter's GitHub name, in
+  `reports.json`) are public and stay in this repository's history. Don't put personal details in scripts,
+  issues or reports.
+- GitHub's [Terms of Service](https://docs.github.com/site-policy/github-terms/github-terms-of-service) and
+  [Acceptable Use Policies](https://docs.github.com/site-policy/acceptable-use-policies/github-acceptable-use-policies)
+  apply too. Behave as in Project Ukiyo's
+  [Code of Conduct](https://github.com/Alta-04/Project-Ukiyo/blob/main/CODE_OF_CONDUCT.md); report security
+  problems as its [SECURITY.md](https://github.com/Alta-04/Project-Ukiyo/blob/main/SECURITY.md) says.
+
 ## Licence of the scripts
 
 Each script belongs to its author. Project Ukiyo's licence lets game scripts be under any licence (permission A in
@@ -76,7 +99,7 @@ or use the contact address in Project Ukiyo's
 [SECURITY.md](https://github.com/Alta-04/Project-Ukiyo/blob/main/SECURITY.md). GitHub's own copyright process also applies to this repository.
 
 The files of this repository itself (README, `index.json`, `tools/`, the workflows and forms) are under the MIT
-licence, Copyright (c) 2026 Roger E. `tools/ukiyo_core.py` is part of Project Ukiyo, under its own licence.
+licence ([LICENSE](LICENSE)), Copyright (c) 2026 Roger E. `tools/ukiyo_core.py` is part of Project Ukiyo, under its own licence.
 
 ## For whoever keeps the list
 
